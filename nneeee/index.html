@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHECK YOUR BRAIN 🧠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Home Screen -->
+  <div id="homeScreen">
+    <!-- Fixed background animation -->
+    <div class="home-background">
+      <div class="background-orb orb-1"></div>
+      <div class="background-orb orb-2"></div>
+      <div class="background-orb orb-3"></div>
+    </div>
+    
+    <div class="profile-wrapper">
+      <img class="profile-image" src="ttt.jpg" alt="Quiz Master">
+    </div>
+    
+    <div style="position: relative;">
+      <h1 class="main-title">Who Wants to Be a Millionaire</h1>
+      <!-- Animated stars around title -->
+      <div class="title-stars" id="titleStars"></div>
+    </div>
+    
+    <p class="subtitle">Test Your Knowledge</p>
+    
+    <div class="form-container">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" id="playerName" class="form-input liquid-glass" placeholder="Enter your name">
+        <div id="nameError" class="error-message hidden">Please enter your name</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Difficulty</label>
+        <div class="difficulty-selector">
+          <button class="difficulty-btn active" data-diff="easy">Easy</button>
+          <button class="difficulty-btn" data-diff="medium">Medium</button>
+          <button class="difficulty-btn" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary-btn">Start Game</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="hidden">
+    <div class="game-header liquid-glass">
+      <div class="timer-box">
+        <div id="timerFill" class="timer-fill"></div>
+        <span id="timerText" class="timer-text">30s</span>
+      </div>
+      <div class="score-display">$<span id="score">0</span></div>
+      <div class="lifelines-container">
+        <span class="lifeline-label">Lifelines</span>
+        <button id="lifeline5050" class="lifeline-btn">50:50</button>
+        <button id="lifelineTime" class="lifeline-btn">+10s</button>
+        <button id="lifelinePoll" class="lifeline-btn">Poll</button>
+      </div>
+    </div>
+
+    <div class="question-card liquid-glass">
+      <h2 id="questionText" class="question-text">Loading question...</h2>
+      <div id="options" class="options-grid"></div>
+    </div>
+
+    <ul id="ladder" class="money-ladder">
+      <li class="money-item">$1,000,000</li>
+      <li class="money-item">$500,000</li>
+      <li class="money-item">$250,000</li>
+      <li class="money-item">$125,000</li>
+      <li class="money-item">$64,000</li>
+      <li class="money-item">$32,000</li>
+      <li class="money-item">$16,000</li>
+      <li class="money-item">$8,000</li>
+      <li class="money-item">$4,000</li>
+      <li class="money-item">$2,000</li>
+      <li class="money-item">$1,000</li>
+      <li class="money-item">$500</li>
+      <li class="money-item">$300</li>
+      <li class="money-item">$200</li>
+      <li class="money-item">$100</li>
+    </ul>
+
+    <button id="quitBtn" class="quit-btn">Quit</button>
+  </div>
+
+  <!-- End Screen -->
+  <div id="endScreen" class="hidden">
+    <h2 id="endText" class="end-title"></h2>
+    <div class="end-actions">
+      <button id="playAgainBtn" class="primary-btn">Play Again</button>
+      <button id="backHomeBtn" class="secondary-btn">Home</button>
+    </div>
+    
+    <div id="scoreHistory" class="history-card liquid-glass hidden">
+      <h3 class="history-title">Your Recent Games</h3>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-content liquid-glass">
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- Poll Modal -->
+  <div id="pollModal" class="modal-overlay hidden">
+    <div class="poll-modal liquid-glass">
+      <h3 class="poll-title">Audience Poll</h3>
+      <div id="pollResults"></div>
+      <button id="closePoll" class="primary-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <!-- Music Toggle -->
+    <button id="musicToggle" class="music-toggle">🔊</button>
+    <audio id="bgMusic" src="mm.mp3" loop></audio>
+    <p>Made with 💛 by <span>Nishan Bhatta</span> | Play Wisely</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
